@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing The True Impact of Deion Sanders</title>
+  <meta name="description" content="Design document for The True Impact of Deion Sanders: how the data story went from sketches to a finished scrolling site.">
+  <meta property="og:title" content="Designing The True Impact of Deion Sanders">
+  <meta property="og:image" content="img/cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/doc.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <span class="site-title">Designing The True Impact of Deion Sanders</span>
+  <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+</header>
+
+<!-- ============ COVER ============ -->
+<section class="cover" id="cover">
+  <div class="cover-text">
+    <h1>Designing The True Impact of Deion Sanders</h1>
+    <p class="cover-sub">How four people, four datasets and a stack of hand-drawn sketches became one scrolling data story.</p>
+    <p class="byline">Benjamin Cotton, William Alexander, Aaditya Yanamandra, and Aidan Coughlin</p>
+    <p class="date">December 2026</p>
+  </div>
+  <div class="cover-credit">Photo: <a href="https://www.flickr.com/photos/2cheap2keep/54783864407/" target="_blank" rel="noopener">2C2K Photography</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cropped</div>
+  <a class="scroll-cue" href="#summary" aria-label="Scroll to start">&#8964;</a>
+</section>
+
+<main>
+
+<!-- ============ SUMMARY ============ -->
+<section class="prose" id="summary">
+  <p class="kicker">Summary</p>
+  <h2>How big of an impact did Deion Sanders have?</h2>
+  <p class="lede">Our project asks how big of an impact Deion Sanders had on CU Boulder and the businesses around it. We answered it with four datasets, one per team member: Boulder’s local economy, CU’s athletic department budget, admissions, and the CU football social media following.</p>
+  <p>The answer depends on where you look. The effect was largest wherever attention is measured: Instagram followers grew roughly 20 times, home attendance set a program record, and applications reached new highs. Inside the athletic department, more money came in, but most of it went back into football. In Boulder’s wider economy, we found no measurable lift at all.</p>
+  <p>The final piece is a scrolling, StoryMaps-style website with eight interactive charts, two sets of linked views and a sticky “sidecar” section for the athletics story. This document walks through how we got there: the ideas we started with, the data we found (and couldn’t find), our sketches and prototypes, the feedback we got, and the reasoning behind the final design.</p>
+  <p><a class="button-link" href="https://bencotton152.github.io/TheImpactOfDeionSanfers/" target="_blank" rel="noopener">View the final story →</a></p>
+
+  <nav class="toc" aria-label="Contents">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#team">The team</a></li>
+      <li><a href="#start">Where we started</a></li>
+      <li><a href="#data">The data</a></li>
+      <li><a href="#local">Local economy</a></li>
+      <li><a href="#spending">Athletic spending</a></li>
+      <li><a href="#admissions">Attendance and admissions</a></li>
+      <li><a href="#social">Social media</a></li>
+      <li><a href="#together">Pulling it together</a></li>
+      <li><a href="#feedback">Demo day feedback</a></li>
+      <li><a href="#final">The final design</a></li>
+      <li><a href="#effective">Effectiveness and expressiveness</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+      <li><a href="#strengths">Strengths</a></li>
+      <li><a href="#weaknesses">Weaknesses and what we’d change</a></li>
+      <li><a href="#references">References</a></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="prose" id="team">
+  <p class="kicker">01</p>
+  <h2>The team</h2>
+  <p>Each of us owned one part of the question, from finding the data through the final chart. We then built the story site together.</p>
+  <table>
+    <thead><tr><th>Member</th><th>Topic</th><th>Final charts</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Aaditya Yanamandra</strong></td><td>Boulder’s local economy</td><td>Five monthly city measures, with a menu to switch between them</td></tr>
+      <tr><td><strong>Benjamin Cotton</strong></td><td>Athletic department spending</td><td>Football revenue vs. spending (linked to spending by sport), share of spending, cost per player, coach pay; built the story site</td></tr>
+      <tr><td><strong>William Alexander</strong></td><td>Attendance and admissions</td><td>Average home attendance, acceptance rate</td></tr>
+      <tr><td><strong>Aidan Coughlin</strong></td><td>Social media growth</td><td>Instagram and X followers over time, with a zoom strip</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ WHERE WE STARTED ============ -->
+<section class="prose" id="start">
+  <p class="kicker">02</p>
+  <h2>Where we started</h2>
+  <p>We began with a list of things we thought the “Prime Effect” might have changed:</p>
+  <ul>
+    <li>Hotel and restaurant sales before and after Sanders arrived</li>
+    <li>CU applications and acceptance rate</li>
+    <li>Spending on each sport, and whether other sports grew too</li>
+    <li>Restaurant and retail sales on home-game weekends vs. other weekends</li>
+    <li>A 2019 home Saturday against a 2023–25 home Saturday with the same opponent</li>
+    <li>Home attendance, season-ticket sales, and resale prices on SeatGeek and StubHub</li>
+    <li>Social media follower growth, which we expected to be an easy, dramatic visualization</li>
+  </ul>
+  <p>From that list we kept four topics, one per person. Several ideas didn’t survive the search for data:</p>
+  <ul>
+    <li><strong>Game-weekend sales.</strong> Boulder publishes sales and tax data by month, not by day, so there was no way to separate a home-game weekend from any other weekend. We replaced this with monthly city-wide economic measures.</li>
+    <li><strong>The same-opponent comparison.</strong> Arizona played in Boulder in both 2019 and 2023, but both games were sellouts (52,569 and 52,788 fans), so attendance alone couldn’t show a difference.</li>
+    <li><strong>Resale ticket prices.</strong> There is no public historical dataset, only prices reported in news stories for individual games.</li>
+    <li><strong>NIL payments.</strong> We looked at name, image and likeness money as a fifth angle, but deals are private, and Colorado law keeps athlete pay contracts out of public records. We dropped it.</li>
+  </ul>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="prose" id="data">
+  <p class="kicker">03</p>
+  <h2>The data</h2>
+  <table>
+    <thead><tr><th>Topic</th><th>Source</th><th>What we used</th></tr></thead>
+    <tbody>
+      <tr><td>Local economy</td><td><a href="https://bouldercolorado.gov/services/open-data" target="_blank" rel="noopener">City of Boulder Open Data</a>, <a href="https://data.colorado.edu/" target="_blank" rel="noopener">CU Boulder Data &amp; Analytics</a></td><td>Monthly home sale prices, building permit values, retail marijuana sales and hours worked, 2016–2026</td></tr>
+      <tr><td>Athletic spending</td><td><a href="https://ope.ed.gov/athletics/#/institution/details" target="_blank" rel="noopener">Equity in Athletics Data Analysis (EADA)</a></td><td>Twenty CSV files on CU’s revenue, spending, coach salaries and rosters by sport, 2018–19 to 2024–25</td></tr>
+      <tr><td>Attendance</td><td><a href="https://api.collegefootballdata.com/getting-started" target="_blank" rel="noopener">CollegeFootballData.com API</a></td><td>Attendance for every home game, 2018–2025</td></tr>
+      <tr><td>Admissions</td><td><a href="https://nces.ed.gov/ipeds/" target="_blank" rel="noopener">IPEDS</a>, <a href="https://data.colorado.edu/reports/common-data-set" target="_blank" rel="noopener">CU Boulder Common Data Set</a></td><td>First-year applicants and admits, fall 2018–2025</td></tr>
+      <tr><td>Social media</td><td><a href="https://github.com/drawrowfly/instagram-scraper" target="_blank" rel="noopener">instagram-scraper</a></td><td>Daily follower counts for CU football’s Instagram and X accounts</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cleaning the athletics data</h3>
+  <p>The EADA download was the messiest dataset. Before charting it, we:</p>
+  <ul>
+    <li><strong>Fixed wrong totals.</strong> In the operating expenses file, the men’s and women’s total columns for 2022–2024 didn’t match their own sport columns (men’s 2022 said $795,182 when the sports added up to $7.0 million). We replaced them with the real sums.</li>
+    <li><strong>Fixed repeated enrollment.</strong> Four files copied the 2024 undergraduate counts into every year. We filled in each year’s real numbers.</li>
+    <li><strong>Cleaned up the files.</strong> We removed four empty files (CU has no coed teams) and fixed column names with doubled words, stray spaces and a hidden tab.</li>
+    <li><strong>Matched years to seasons.</strong> EADA’s “2023” row matches CU’s 2023–24 fiscal year in the State Auditor’s report to the dollar ($138,325,220), so every EADA year is the fiscal year that starts that fall.</li>
+  </ul>
+  <p>Two oddities couldn’t be fixed, so we flagged them instead. Track and women’s soccer spending jumps in 2022–23 and drops back the next year, with matching revenue, which looks like a one-time accounting change. And in some years EADA reports revenue equal to spending for whole programs, an accounting convention rather than real income.</p>
+
+  <h3>Two sources for admissions</h3>
+  <p>No single source covers every year we needed, so the acceptance rate chart combines IPEDS (through fall 2022) with CU’s Common Data Set (fall 2023 on). The chart marks each point by source, so readers can see where one dataset ends and the other begins.</p>
+</section>
+
+<!-- ============ LOCAL ECONOMY ============ -->
+<section class="prose" id="local">
+  <p class="kicker">04 · From sketch to prototype</p>
+  <h2>Local economy</h2>
+  <p class="owner">Aaditya Yanamandra</p>
+  <p>Most of this chart’s prototyping was really about choosing data. We expected the CU measures to rise, so the open question was whether Boulder’s wider economy showed any change at all, and whether that could be shown without being misleading.</p>
+  <p>Finding good sources was a struggle. The early Altair versions tested different measures and data sources, each in its own chart with a trend line before and after December 2022.</p>
+</section>
+
+<div class="gallery cols-4">
+  <figure><img src="img/process/aaditya-prototype-1.jpg" alt="Early prototype: quarterly commercial permit valuations with before and after trend lines" loading="lazy"><figcaption>Quarterly commercial permit valuations</figcaption></figure>
+  <figure><img src="img/process/aaditya-prototype-2.jpg" alt="Early prototype: retail commerce sales with before and after trend lines" loading="lazy"><figcaption>Retail commerce sales</figcaption></figure>
+  <figure><img src="img/process/aaditya-prototype-3.jpg" alt="Early prototype: average hours worked with before and after trend lines" loading="lazy"><figcaption>Average hours worked</figcaption></figure>
+  <figure><img src="img/process/aaditya-prototype-4.jpg" alt="Early prototype: an unlabeled metric value with before and after trend lines" loading="lazy"><figcaption>A fourth measure, still labeled “Metric Value”</figcaption></figure>
+</div>
+
+<section class="prose">
+  <p>Two decisions came out of these prototypes. First, the measures were on very different scales (dollars, millions of dollars, hours), so one shared axis wouldn’t work. Rather than making five separate charts, a <strong>dropdown menu</strong> lets readers switch between measures in one chart. Second, the early versions used sources that showed sharp breaks at 2023. Once we moved to the City of Boulder’s open data, those breaks disappeared.</p>
+  <p>Just before demo day, the team settled on one color scheme, so this chart moved from blue and orange to grey and CU gold.</p>
+</section>
+
+<figure class="shot narrow">
+  <img src="img/process/aaditya-final.jpg" alt="Final local economy chart: monthly dots in grey before December 2022 and gold after, with trend lines and a measure dropdown" loading="lazy">
+  <figcaption><strong>The final version</strong>, after switching to the city’s data and the team’s grey and gold colors.</figcaption>
+</figure>
+
+<!-- ============ ATHLETIC SPENDING ============ -->
+<section class="prose" id="spending">
+  <p class="kicker">05 · From sketch to prototype</p>
+  <h2>Athletic spending</h2>
+  <p class="owner">Benjamin Cotton</p>
+  <p>The spending question was whether money followed Sanders, and whether it reached sports other than football. The first sketches covered five ideas: spending by sport, football revenue vs. spending, each sport’s share of spending, cost per football player, and cost per coach.</p>
+</section>
+
+<div class="gallery cols-3">
+  <figure><img src="img/process/ben-sketch-1.jpg" alt="Sketch: clustered bar chart of spending by sport, and a line chart of football spending vs. revenue with profit shaded" loading="lazy"><figcaption><strong>Sketch 1.</strong> Spending by sport as clustered bars, and football spending vs. revenue with the profit shaded.</figcaption></figure>
+  <figure><img src="img/process/ben-sketch-2.jpg" alt="Sketch: a pie chart of spending by sport replaced by a 100% stacked area chart, and a bar chart of cost per football player" loading="lazy"><figcaption><strong>Sketch 2.</strong> A pie chart of spending by sport, replaced by a 100% stacked area (circled), and cost per football player.</figcaption></figure>
+  <figure><img src="img/process/ben-sketch-3.jpg" alt="Sketch: bar chart of cost per coach, assistant and head coaches by year" loading="lazy"><figcaption><strong>Sketch 3.</strong> Cost per coach, comparing assistant and head coach salaries.</figcaption></figure>
+</div>
+
+<section class="prose">
+  <p>Every chart changed once the real numbers were in. Before building anything, we wrote out how each sketch would look with the actual axes, and that exposed most of the problems.</p>
+
+  <h4>Spending by sport</h4>
+  <p>With nine sports on one axis, football ($25–43 million a year) dwarfed sports like tennis (about $1 million), which barely showed up. We grouped the sports into football, basketball and the seven others. Later, this chart became the second half of a linked view: dragging across seasons on the football chart filters it to show average spending per season, before vs. after Sanders.</p>
+
+  <h4>Football revenue vs. spending</h4>
+  <p>The sketch imagined profit growing after Sanders arrived. The data showed the opposite: profit shrank to $15.1 million the year he was hired, then ended only about $3 million above where it started, because spending rose nearly as fast as revenue. We kept the chart and changed the story to match. We also extended it back to 2018–19, so readers have enough “before” seasons to select.</p>
+
+  <h4>Share of spending</h4>
+  <p>A pie chart can only show one year at a time, so the sketch already swapped it for a 100% stacked area chart, which shows how each share changes. We grouped the seven smallest sports, since each was only 1–6% of the total. We also left out department-wide costs that aren’t assigned to any sport. They make up 55% of all spending and would have covered half the chart.</p>
+
+  <h4>Cost per football player</h4>
+  <p>The sketch showed three low bars and two tall ones. We used all seven seasons instead, including a high 2018–19 and a COVID low in 2020–21, so the chart doesn’t pick only the years that fit the story. The roster stayed between 115 and 122 players, which makes the rise a spending story, not a roster story.</p>
+
+  <h4>Cost per coach</h4>
+  <p>The sketch called for a stacked bar, but stacking two averages adds them together, which doesn’t mean anything. We put head and assistant coaches side by side instead. Head coaches earn 4–8 times what assistants do, so on one axis the assistant bars would look tiny. The final version uses two panels, each with its own scale, and clicking a season highlights it in both. One limit we couldn’t get around: EADA only reports averages across all five men’s teams, so football’s coaches can’t be separated out.</p>
+</section>
+
+<!-- ============ ATTENDANCE & ADMISSIONS ============ -->
+<section class="prose" id="admissions">
+  <p class="kicker">06 · From sketch to prototype</p>
+  <h2>Attendance and admissions</h2>
+  <p class="owner">William Alexander</p>
+  <p>The first sketches covered attendance, ticket revenue and applications, each with notes on what to fix in the next version.</p>
+</section>
+
+<div class="gallery cols-3">
+  <figure><img src="img/process/william-sketch-1.jpg" alt="Sketch: dot plot of every CU home game from 2019 to 2025, grey circles before Deion and gold triangles after" loading="lazy"><figcaption><strong>Sketch 1.</strong> Every home game as a dot: grey circles before Sanders, gold triangles after.</figcaption></figure>
+  <figure><img src="img/process/william-sketch-2.jpg" alt="Sketch: bar chart of average home attendance by season with a big jump callout" loading="lazy"><figcaption><strong>Sketch 2.</strong> Average home attendance by season, with a “big jump” callout.</figcaption></figure>
+  <figure><img src="img/process/william-sketch-3.jpg" alt="Sketches: bar chart of ticket revenue by fiscal year and a dot chart of applicants by year" loading="lazy"><figcaption><strong>Sketches 3 and 4.</strong> Ticket revenue by fiscal year and applicants by year.</figcaption></figure>
+</div>
+
+<section class="prose">
+  <p>The dot plot showed the spread of individual games, using both shape and color for the two eras so it would still read in grayscale or for color-blind viewers. The written critique of each sketch drove the next version:</p>
+  <ul>
+    <li><strong>Start bars at zero.</strong> The bar sketch’s axis started at 30,000, which exaggerated the differences between seasons.</li>
+    <li><strong>Show the split in the chart itself,</strong> with grey before Sanders and gold after, rather than only in notes.</li>
+    <li><strong>Handle 2020.</strong> COVID kept nearly all fans out, so that season needed a note.</li>
+    <li><strong>Add more “before” years.</strong> Three or four points make a weak baseline.</li>
+    <li><strong>Label exact values</strong> on bars and dots.</li>
+  </ul>
+  <p>The Altair prototypes applied those fixes. Attendance became a bar chart from zero with labeled values, grey and gold eras, and 2020 in its own color. Admissions became an acceptance-rate line with a gold band over the Sanders era, circles and diamonds marking the two data sources, and a menu to filter by source.</p>
+</section>
+
+<div class="gallery cols-2">
+  <figure><img src="img/process/william-prototype-attendance.jpg" alt="Altair prototype: bar chart of CU home football attendance, 2018 to 2025" loading="lazy"><figcaption><strong>Attendance prototype.</strong> About 43,000–50,000 a game before Sanders, 53,180 in 2023.</figcaption></figure>
+  <figure><img src="img/process/william-prototype-acceptance.jpg" alt="Altair prototype: line chart of acceptance rate by fall class, 2018 to 2025" loading="lazy"><figcaption><strong>Acceptance rate prototype.</strong> Steady near 78–84%, then down to 70.7% by fall 2025.</figcaption></figure>
+</div>
+
+<!-- ============ SOCIAL ============ -->
+<section class="prose" id="social">
+  <p class="kicker">07 · From sketch to prototype</p>
+  <h2>Social media</h2>
+  <p class="owner">Aidan Coughlin</p>
+  <p>The goal was to show both how much the following grew and why: attention came in bursts around big wins and close losses. Three sketches tried different angles.</p>
+</section>
+
+<figure class="shot narrow">
+  <img src="img/process/aidan-sketches.jpg" alt="Sketches: bar chart of daily follower gains, a timeline of total followers, and a slope chart of Instagram vs X" loading="lazy">
+  <figcaption><strong>Three sketches:</strong> daily follower gains on a usual day vs. after the TCU upset and Travis Hunter’s Heisman; a timeline of total followers from the hire (about 227,000) to about 2 million by late September 2023; and a slope chart of Instagram vs. X from December 2022 to August 2025.</figcaption>
+</figure>
+
+<section class="prose">
+  <p>The timeline was the most complete, so it became the base. Two changes came before the first prototype: a baseline back to 2019, since without it “before” was a single point, and a drag filter so readers can zoom in on any period.</p>
+  <p>The first Altair prototype drew Instagram and X as two lines with a zoom strip underneath. Feedback on it asked for four things:</p>
+  <ul>
+    <li>Make everything after Sanders’ hire gold, to match the other charts</li>
+    <li>Add more CU football events to explain the jumps</li>
+    <li>Label which line is Instagram and which is X</li>
+    <li>Add more annotation overall</li>
+  </ul>
+  <p>The demo day version added all four: a gold band for the Sanders era, markers for his hire, the TCU upset and Hunter’s Heisman, a note where Instagram passed one million, and a key for the two lines.</p>
+</section>
+
+<div class="gallery cols-2">
+  <figure><img src="img/process/aidan-prototype-1.jpg" alt="First Altair prototype of Instagram and X followers with a zoom strip" loading="lazy"><figcaption><strong>First prototype.</strong> Two lines and a zoom strip, but no era colors or events.</figcaption></figure>
+  <figure><img src="img/process/aidan-prototype-2.jpg" alt="Demo day prototype with a gold Deion era band, event markers and a line key" loading="lazy"><figcaption><strong>Demo day version.</strong> Gold era band, event markers and a line key.</figcaption></figure>
+</div>
+
+<!-- ============ TOGETHER ============ -->
+<section class="prose" id="together">
+  <p class="kicker">08</p>
+  <h2>Pulling it together</h2>
+  <p>Four people building four charts separately meant four slightly different visual styles. Before demo day, we agreed on a few shared rules:</p>
+  <ul>
+    <li><strong>One color system.</strong> Grey for before Sanders and CU gold (#CFB87C) for after, in every chart. Color means only one thing across the whole story, so readers learn it once.</li>
+    <li><strong>A dashed “Deion hired” line</strong> wherever a chart has a time axis.</li>
+    <li><strong>One clear question:</strong> “How big of an impact did Deion Sanders have on CU Boulder and the businesses around it?”</li>
+  </ul>
+  <p>We also had to settle where “before” ends. Sanders was hired on December 3, 2022, but each dataset counts time differently. Football seasons start the “after” period in 2023, admissions with the fall 2024 class, and CU’s July-to-June financial years in 2022–23. Rather than forcing one rule onto data that doesn’t fit it, the story explains the difference in a short note near the top.</p>
+  <p>For the story order, we moved from the town to the campus to the internet: Boulder’s economy, then the athletic department, then admissions, then social media. That order also builds from where the effect was smallest to where it was largest, which sets up the conclusion.</p>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="prose" id="feedback">
+  <p class="kicker">09</p>
+  <h2>Demo day feedback</h2>
+  <p>Our story was well received at demo day. Most of the feedback we wrote down was about individual charts.</p>
+
+  <h3>Social media</h3>
+  <p>The requests for gold after the hire, more events, a line key and more annotation came in before demo day, and all four were added (see <a href="#social">Social media</a>).</p>
+
+  <h3>“Is the local economy chart deceptive?”</h3>
+  <p>The local economy chart got one piece of feedback: it might come across as deceptive because it shows more time before Sanders arrived than after. Nobody else we asked at demo day shared that concern, but we tested it anyway, rebuilding the chart with a shorter “before” window.</p>
+  <p>The shorter version made the pre-Sanders trend lines harder to read, because there were fewer points to fit them to. Since the comparison is between two trends, a longer baseline makes the “before” trend more reliable, not less. We went back to the full window.</p>
+  <p class="pull">A longer baseline doesn’t exaggerate the change. It makes the “before” trend something readers can trust.</p>
+</section>
+
+<!-- ============ FINAL DESIGN ============ -->
+<section class="prose" id="final">
+  <p class="kicker">10</p>
+  <h2>The final design</h2>
+  <p>We modeled the final piece on ArcGIS StoryMaps: a full-screen photo cover, one narrow column of text, and wide charts. The page is white and plain so the charts carry the story. Everything is built in Altair (Vega-Lite) and hosted on GitHub Pages.</p>
+  <p><a class="button-link" href="https://bencotton152.github.io/TheImpactOfDeionSanfers/" target="_blank" rel="noopener">View the final story →</a></p>
+</section>
+
+<figure class="shot">
+  <img src="img/final/cover.jpg" alt="Final site cover: the title over a photo of Deion Sanders on the field" loading="lazy">
+  <figcaption><strong>The cover.</strong> The photo is cropped so Sanders stands to the right of the title, with a darker gradient behind the text so it stays readable over a busy background.</figcaption>
+</figure>
+
+<section class="prose">
+  <h3>Opening with the wider economy</h3>
+  <p>The story starts with the question most readers assume the answer to: did Boulder get richer? One chart with a dropdown covers five measures, so readers can check each one without scrolling past five near-identical charts. The trend lines show that several measures that were rising before 2023 flattened or turned down afterward.</p>
+</section>
+
+<figure class="shot narrow">
+  <img src="img/final/local-economy.jpg" alt="Final local economy chart with a dropdown to choose a measure" loading="lazy">
+  <figcaption><strong>Local economy.</strong> Monthly dots with a trend line for each era. The dropdown switches between measures.</figcaption>
+</figure>
+
+<section class="prose">
+  <h3>A sidecar for the money story</h3>
+  <p>The athletics section has five related charts that build one argument, so it uses a StoryMaps-style sidecar: the text scrolls on the left while the chart stays fixed on the right, then fades to the next chart when the text moves on. Dots in the corner show readers where they are. Attendance comes first, so the section opens with the fans and then follows the money they brought in.</p>
+</section>
+
+<div class="gallery cols-2">
+  <figure><img src="img/final/sidecar-attendance.jpg" alt="Sidecar step 1: attendance chart beside scrolling text" loading="lazy"><figcaption><strong>Step 1.</strong> The fans came first.</figcaption></figure>
+  <figure><img src="img/final/sidecar-football.jpg" alt="Sidecar step 2: linked football revenue and spending chart" loading="lazy"><figcaption><strong>Step 2.</strong> Football’s money, in and out.</figcaption></figure>
+  <figure><img src="img/final/sidecar-share.jpg" alt="Sidecar step 3: share of team spending" loading="lazy"><figcaption><strong>Step 3.</strong> Football’s slice keeps growing.</figcaption></figure>
+  <figure><img src="img/final/sidecar-cost.jpg" alt="Sidecar step 4: cost per football player" loading="lazy"><figcaption><strong>Step 4.</strong> $363,000 per player.</figcaption></figure>
+</div>
+
+<section class="prose">
+  <h3>Linked views</h3>
+  <p>Two places in the story link charts together. On the football chart, readers drag across any range of seasons, and the spending-by-sport bars below update to show the average for just those seasons. Selecting the last two seasons, for example, shows football averaging $40.6 million a season, against $14.0 million for basketball and $17.1 million for all seven other sports combined. The interaction puts the before-and-after comparison in the reader’s hands.</p>
+  <p>In the coach pay charts, clicking a season highlights it in both panels, which makes it easy to compare head and assistant pay in the same year even though the panels use different scales.</p>
+</section>
+
+<div class="gallery cols-2">
+  <figure><img src="img/final/linked-brushed.jpg" alt="Football chart with 2023-24 to 2024-25 selected, and spending by sport bars filtered to those seasons" loading="lazy"><figcaption><strong>Brushing.</strong> Selecting 2023–24 and 2024–25 filters the bars below.</figcaption></figure>
+  <figure><img src="img/final/coach-clicked.jpg" alt="Coach pay panels with the 2024-25 season highlighted in both" loading="lazy"><figcaption><strong>Clicking.</strong> 2024–25 is highlighted in both panels.</figcaption></figure>
+</div>
+
+<section class="prose">
+  <h3>Admissions and social media</h3>
+  <p>The last two sections return to wide, full-width charts. The acceptance rate chart keeps its source menu and hover details, which show how many students applied and were admitted. The social media chart closes the story with its strongest picture: a flat line that turns sharply upward the month Sanders was hired.</p>
+</section>
+
+<div class="gallery cols-2">
+  <figure><img src="img/final/acceptance.jpg" alt="Final acceptance rate chart" loading="lazy"><figcaption><strong>Admissions.</strong> The acceptance rate fell more than 10 points in two years.</figcaption></figure>
+  <figure><img src="img/final/social.jpg" alt="Final social media follower chart" loading="lazy"><figcaption><strong>Social media.</strong> About 58,000 followers to more than 1 million.</figcaption></figure>
+</div>
+
+<section class="prose">
+  <h3>On a phone</h3>
+  <p>The sidecar doesn’t fit on a small screen, so on phones each chart appears right after its text instead. Charts shrink to fit where they can, but they stop at a readable size. Wider charts scroll sideways, with a small note telling readers to swipe.</p>
+</section>
+
+<div class="gallery cols-2" style="max-width:760px">
+  <figure><img src="img/final/phone-cover.jpg" alt="The story's cover on a phone" loading="lazy"><figcaption>The cover on a phone.</figcaption></figure>
+  <figure><img src="img/final/phone-sidecar.jpg" alt="The athletics section on a phone, with the chart following its text" loading="lazy"><figcaption>The athletics section on a phone.</figcaption></figure>
+</div>
+
+<!-- ============ EFFECTIVENESS ============ -->
+<section class="prose" id="effective">
+  <p class="kicker">11</p>
+  <h2>Effectiveness and expressiveness</h2>
+  <p>We tried to match each kind of data to the visual channel that shows it best, and to encode only what the data actually says:</p>
+  <ul>
+    <li><strong>Amounts use position and length on a common scale.</strong> Dollars, attendance and followers are shown as bars or line positions, the most accurate channels for comparing quantities. Every bar starts at zero, a fix that came straight out of the attendance sketch critique.</li>
+    <li><strong>Color shows one thing only:</strong> before or after Sanders. With just two categories, grey and gold are easy to tell apart, and gold ties the story back to CU.</li>
+    <li><strong>Shape adds a second category where needed.</strong> On the acceptance rate chart, circles and diamonds show which dataset each point comes from without adding more colors.</li>
+    <li><strong>Parts of a whole use a 100% stacked area,</strong> which shows each sport’s share changing over time. A pie chart can only show one year.</li>
+    <li><strong>Different scales get separate axes, never a dual axis.</strong> The coach panels sit side by side with their own scales instead of sharing one misleading axis.</li>
+  </ul>
+</section>
+
+<!-- ============ REFLECTION ============ -->
+<section class="prose" id="reflection">
+  <p class="kicker">12</p>
+  <h2>Reflection</h2>
+  <p>The biggest lesson was that the data didn’t always tell the story we sketched. We drew football profit climbing after Sanders arrived, and it barely moved. We expected Boulder’s economy to show at least a small bump, and it didn’t. Both times, we changed the story to fit the data instead of the other way around. Those findings ended up being some of the most interesting parts of the piece.</p>
+  <p>We also learned how much of the work happens before any chart is drawn. Writing out how each sketch would look with real axes caught problems early: a baseline at 30,000, a stacked bar of averages, and a pie chart that couldn’t show change over time. Agreeing on shared colors and a shared “before” line early made four separate charts read as one story.</p>
+</section>
+
+<!-- ============ STRENGTHS ============ -->
+<section class="prose" id="strengths">
+  <p class="kicker">13</p>
+  <h2>Strengths</h2>
+  <ul>
+    <li><strong>One question, four angles.</strong> Each section answers part of the same question, and the conclusion ties them together.</li>
+    <li><strong>Consistent visual language.</strong> The same grey and gold, the same dashed hire line and the same chart style run through all eight charts.</li>
+    <li><strong>Honest about limits.</strong> The story points out where data falls short, such as the accounting change in 2022–23, the averaged coach salaries and the different “before” lines, rather than hiding them.</li>
+    <li><strong>Interaction that serves the story.</strong> The brush and click links let readers check the before-and-after comparisons themselves.</li>
+  </ul>
+</section>
+
+<!-- ============ WEAKNESSES ============ -->
+<section class="prose" id="weaknesses">
+  <p class="kicker">14</p>
+  <h2>Weaknesses and what we’d change</h2>
+  <ul>
+    <li><strong>Correlation, not cause.</strong> Every chart compares before and after Sanders, but other things changed too, including interest rates, the move to the Big 12, and broader trends in college applications. A comparison with similar schools that didn’t hire a celebrity coach would make the case much stronger.</li>
+    <li><strong>Monthly data hides game days.</strong> Boulder’s data can’t separate a home-game weekend from any other. Daily hotel or sales data would answer our original question about local businesses much more directly.</li>
+    <li><strong>Few “after” years.</strong> Sanders had only been at CU for three seasons, so every “after” trend rests on a small number of points.</li>
+    <li><strong>Dollars aren’t adjusted for inflation.</strong> Prices rose noticeably over these years, so some of the spending growth is inflation. Adjusting for it would make the spending comparisons fairer.</li>
+    <li><strong>Averages hide football’s coaches.</strong> The federal data only reports average salaries across all men’s teams, so we can’t show football’s coaching costs on their own.</li>
+    <li><strong>Different “before” lines.</strong> Explaining the split in a note works, but readers comparing charts may still trip over it.</li>
+    <li><strong>No formal user testing.</strong> Our feedback came from demo day. Watching a few people read the finished site, especially the sidecar and the brush, would show whether the interactions are as clear as we think.</li>
+  </ul>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section class="prose sources" id="references">
+  <h2>References</h2>
+
+  <h3>Data</h3>
+  <ul>
+    <li><a href="https://bouldercolorado.gov/services/open-data" target="_blank" rel="noopener">City of Boulder, Open Data</a></li>
+    <li><a href="https://data.colorado.edu/" target="_blank" rel="noopener">CU Boulder, Office of Data &amp; Analytics</a></li>
+    <li><a href="https://data.colorado.edu/reports/common-data-set" target="_blank" rel="noopener">CU Boulder, Common Data Set</a></li>
+    <li><a href="https://nces.ed.gov/ipeds/" target="_blank" rel="noopener">National Center for Education Statistics, Integrated Postsecondary Education Data System (IPEDS)</a></li>
+    <li><a href="https://ope.ed.gov/athletics/#/institution/details" target="_blank" rel="noopener">U.S. Department of Education, Equity in Athletics Data Analysis (EADA)</a></li>
+    <li><a href="https://api.collegefootballdata.com/getting-started" target="_blank" rel="noopener">CollegeFootballData.com API</a></li>
+    <li><a href="https://static.cubuffs.com/custompages/football/2024_Alamo_Bowl/38_national_tv_attendance.pdf" target="_blank" rel="noopener">CU Athletics, 2024 Alamo Bowl media guide</a>: program attendance records</li>
+    <li><a href="https://github.com/drawrowfly/instagram-scraper" target="_blank" rel="noopener">instagram-scraper (drawrowfly, GitHub)</a>: used to collect Instagram and X follower counts</li>
+  </ul>
+
+  <h3>Design</h3>
+  <ul>
+    <li><a href="https://bencotton152.github.io/TheImpactOfDeionSanfers/" target="_blank" rel="noopener">The True Impact of Deion Sanders</a>: our final story</li>
+    <li><a href="https://storymaps.arcgis.com/" target="_blank" rel="noopener">ArcGIS StoryMaps</a>: the layout model for the final story</li>
+    <li><a href="https://vega.github.io/vega-lite/" target="_blank" rel="noopener">Vega-Lite</a> and <a href="https://altair-viz.github.io/" target="_blank" rel="noopener">Vega-Altair</a>: chart libraries</li>
+  </ul>
+
+  <h3>Photo</h3>
+  <ul>
+    <li><a href="https://www.flickr.com/photos/2cheap2keep/54783864407/" target="_blank" rel="noopener">“ColoradoBuffsvs.UniversityofHoustonCougars91225#1” by 2C2K Photography</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Cropped from the original.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="footer-title">Designing The True Impact of Deion Sanders</p>
+  <p>Benjamin Cotton, William Alexander, Aaditya Yanamandra, and Aidan Coughlin</p>
+</footer>
+
+<script src="js/doc.js"></script>
+</body>
+</html>
